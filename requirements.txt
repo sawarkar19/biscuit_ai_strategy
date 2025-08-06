@@ -1,0 +1,10 @@
+pandas
+requests
+numpy
+scikit-learn
+matplotlib
+ta
+yfinance
+joblib
+python-telegram-bot
+
