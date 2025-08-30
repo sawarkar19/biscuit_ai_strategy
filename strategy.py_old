@@ -1,0 +1,55 @@
+# strategy.py
+
+import pandas as pd
+import os
+from datetime import datetime
+from telegram.telegram_alert import send_telegram_message  # ✅ Correct import
+
+# === CONFIG ===
+CSV_FOLDER = "csv"
+SIGNAL_LOG = "signals/signal_log.csv"
+
+def simple_signal_detector(df):
+    """ Basic signal: green candle after red = Buy, red after green = Sell """
+    if len(df) < 2:
+        return None
+
+    prev = df.iloc[-2]
+    latest = df.iloc[-1]
+
+    if prev['close'] < prev['open'] and latest['close'] > latest['open']:
+        return "BUY"
+    elif prev['close'] > prev['open'] and latest['close'] < latest['open']:
+        return "SELL"
+    return None
+
+def save_signal(symbol, timeframe, signal):
+    os.makedirs(os.path.dirname(SIGNAL_LOG), exist_ok=True)
+    now = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+    df = pd.DataFrame([[now, symbol, timeframe, signal]], columns=["datetime", "symbol", "timeframe", "signal"])
+
+    if os.path.exists(SIGNAL_LOG):
+        df.to_csv(SIGNAL_LOG, mode='a', header=False, index=False)
+    else:
+        df.to_csv(SIGNAL_LOG, mode='w', header=True, index=False)
+
+    print(f"✅ Signal saved: {symbol} - {signal}")
+
+    # ✅ Send Telegram Alert
+    send_telegram_message(f"🚨 Signal detected: {symbol} - {signal}")
+
+def run_signal_detection():
+    print("📈 Running signal detection...")
+    for filename in os.listdir(CSV_FOLDER):
+        if filename.endswith(".csv"):
+            symbol = filename.replace("_1m.csv", "")
+            df = pd.read_csv(os.path.join(CSV_FOLDER, filename))
+            signal = simple_signal_detector(df)
+            if signal:
+                save_signal(symbol, "1m", signal)
+            else:
+                print(f"⏭️  No signal for {symbol}")
+
+if __name__ == "__main__":
+    run_signal_detection()
+

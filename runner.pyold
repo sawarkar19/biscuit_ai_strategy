@@ -1,0 +1,53 @@
+#from ai_engine.biscuit_detector import BiscuitDetector
+from ai_engine.biscuit_detector import BiscuitAI
+from telegram.telegram_alert import send_telegram_message as send_alert
+#From telegram_alert import send_alert
+from utils.data_fetcher import get_latest_data
+from utils.csv_logger import log_signal
+
+biscuit_ai = BiscuitAI()
+
+def strategy_run():
+    # Get live market data (1m and 3m)
+    data_1m = get_latest_data("XAUUSD", "1m")
+    data_3m = get_latest_data("XAUUSD", "3m")
+
+    # AI check for Biscuit pattern
+    biscuit_1m = biscuit_ai.check_pattern(data_1m)
+    biscuit_3m = biscuit_ai.check_pattern(data_3m)
+
+    # Determine if tap entry possible
+    if biscuit_1m and biscuit_3m:
+        # Strong confirmation - Tap Entry
+        direction = biscuit_ai.get_direction(data_1m)
+        sl, tp = biscuit_ai.get_sl_tp(direction, scalp=True)
+
+        signal = {
+            "symbol": "XAUUSD",
+            "type": "TAP_ENTRY",
+            "direction": direction,
+            "sl": sl,
+            "tp": tp
+        }
+
+        # Send alert & log
+        send_alert(f"🚀 TAP ENTRY: {direction} | SL: {sl} | TP: {tp}")
+        log_signal(signal)
+
+    elif biscuit_1m or biscuit_3m:
+        # One TF confirmation - wait for AI decision
+        if biscuit_ai.confirm_single_tf(data_1m, data_3m):
+            direction = biscuit_ai.get_direction(data_1m)
+            sl, tp = biscuit_ai.get_sl_tp(direction, scalp=True)
+
+            signal = {
+                "symbol": "XAUUSD",
+                "type": "TAP_ENTRY_SINGLE_TF",
+                "direction": direction,
+                "sl": sl,
+                "tp": tp
+            }
+
+            send_alert(f"⚡ Tap Entry (Single TF Confirmed): {direction} | SL: {sl} | TP: {tp}")
+            log_signal(signal)
+

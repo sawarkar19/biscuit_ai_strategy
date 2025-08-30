@@ -1,0 +1,114 @@
+# strategy_worker.py
+import time
+import os
+import pandas as pd
+from datetime import datetime
+from fetch_live_data import fetch_live_data
+from ai_engine.biscuit_detector import BiscuitDetector
+from ai_engine.ai_filters import AIFilters
+try:
+    from telegram.telegram_alert import send_telegram_message
+except Exception:
+    # If telegram module not available or token missing, we fallback
+    def send_telegram_message(msg): 
+        print("Telegram not configured:", msg)
+
+# Config
+SYMBOL = os.getenv("SYMBOL", "BTCUSDT")
+INTERVAL = os.getenv("INTERVAL", "1m")
+LIMIT = int(os.getenv("LIMIT", "200"))
+CANDLES_FILE = os.getenv("CANDLES_FILE", "latest_candles.csv")
+SIGNALS_FILE = os.getenv("SIGNALS_FILE", "signals.csv")
+POLL_SECONDS = int(os.getenv("POLL_SECONDS", "10"))
+
+# Ensure signals file exists with header
+if not os.path.exists(SIGNALS_FILE):
+    pd.DataFrame(columns=["timestamp","symbol","signal","price","confidence"]).to_csv(SIGNALS_FILE, index=False)
+
+detector = BiscuitDetector()
+filters = AIFilters()
+
+def append_signal(ts, symbol, signal, price, confidence):
+    row = {"timestamp": ts, "symbol": symbol, "signal": signal, "price": price, "confidence": confidence}
+    df = pd.DataFrame([row])
+    df.to_csv(SIGNALS_FILE, mode="a", header=False, index=False)
+
+def write_latest_candles(df: pd.DataFrame):
+    # Save last LIMIT candles for dashboard
+    try:
+        df_to_save = df.copy()
+        # Ensure timestamp column stringified in ISO
+        if 'timestamp' in df_to_save.columns:
+            df_to_save['timestamp'] = df_to_save['timestamp'].astype(str)
+        df_to_save.tail(LIMIT).to_csv(CANDLES_FILE, index=False)
+    except Exception as e:
+        print("Error saving candles:", e)
+
+def run_loop():
+    print("Starting strategy worker for", SYMBOL)
+    last_signal_time = None
+    while True:
+        try:
+            df = fetch_live_data(SYMBOL, interval=INTERVAL, limit=LIMIT)
+            if df is None or df.empty:
+                print(f"{datetime.utcnow()} - No data, retrying in {POLL_SECONDS}s")
+                time.sleep(POLL_SECONDS)
+                continue
+
+            # If df has 'timestamp' column as datetime objects? keep as is
+            # Save latest candles for dashboard
+            write_latest_candles(df)
+
+            # Biscuit detection
+            signal = detector.detect_biscuit(df) if hasattr(detector, "detect_biscuit") else None
+            # fallback: try detect() if older placeholder
+            if signal is None and hasattr(detector, "detect"):
+                signal = detector.detect(df)
+
+            if not signal:
+                print(f"{datetime.utcnow()} - No Biscuit pattern")
+                time.sleep(POLL_SECONDS)
+                continue
+
+            # Filters
+            trend = filters.trend_filter(df)
+            vol_ok = filters.volatility_filter(df)
+            sess_ok = filters.session_filter(df, asset=SYMBOL)
+
+            confidence = "low"
+            if vol_ok and sess_ok:
+                if (signal == "bullish" and trend == "bullish") or (signal == "bearish" and trend == "bearish"):
+                    confidence = "high"
+                else:
+                    confidence = "medium"
+            else:
+                confidence = "rejected"
+
+            price = float(df['close'].iloc[-1])
+            ts = datetime.utcnow().isoformat()
+
+            # If rejected, still log but mark confidence rejected
+            if confidence == "rejected":
+                print(f"{ts} - Rejected signal (vol_ok={vol_ok}, session_ok={sess_ok}), trend={trend}, biscuit={signal}")
+                append_signal(ts, SYMBOL, signal, price, confidence)
+            else:
+                # Avoid duplicate alerts for same minute/time: simple dedupe by last_signal_time
+                if last_signal_time != df.index[-1]:
+                    msg = f"Biscuit AI Signal: {signal.upper()}\nSymbol: {SYMBOL}\nPrice: {price}\nConfidence: {confidence}\nTrend: {trend}"
+                    print(f"{ts} - {msg}")
+                    try:
+                        send_telegram_message(msg)
+                        print("📬 Telegram alert sent.")
+                    except Exception as e:
+                        print("Telegram send error:", e)
+                    append_signal(ts, SYMBOL, signal.upper(), price, confidence)
+                    last_signal_time = df.index[-1]
+
+            time.sleep(POLL_SECONDS)
+        except Exception as e:
+            print("Error in strategy loop:", e)
+            time.sleep(POLL_SECONDS)
+
+if __name__ == "__main__":
+    run_loop()
+

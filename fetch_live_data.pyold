@@ -1,0 +1,125 @@
+# fetch_live_data.py
+import os
+import time
+import math
+import requests
+import pandas as pd
+from datetime import datetime, timezone
+
+BINANCE_BASE = "https://api.binance.com"
+FINNHUB_BASE = "https://finnhub.io/api/v1"
+
+# ----- Helpers -----
+def _now_ts() -> int:
+    return int(time.time())
+
+def _iso_from_ms(ms: int) -> str:
+    return datetime.fromtimestamp(ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+def _iso_from_s(s: int) -> str:
+    return datetime.fromtimestamp(s, tz=timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+def _ensure_ohlcv(dfi: pd.DataFrame) -> pd.DataFrame:
+    """Keep only timestamp/open/high/low/close/volume as float (timestamp as str)."""
+    cols = ["timestamp", "open", "high", "low", "close", "volume"]
+    dfo = dfi[cols].copy()
+    for c in ["open", "high", "low", "close", "volume"]:
+        dfo[c] = dfo[c].astype(float)
+    return dfo.reset_index(drop=True)
+
+# ----- Binance: Crypto candles -----
+def fetch_binance_candles(symbol: str, interval: str = "1m", limit: int = 120) -> pd.DataFrame:
+    """
+    Return last `limit` candles for a Binance symbol (e.g., BTCUSDT).
+    """
+    url = f"{BINANCE_BASE}/api/v3/klines"
+    params = {"symbol": symbol.upper(), "interval": interval, "limit": limit}
+    r = requests.get(url, params=params, timeout=15)
+    r.raise_for_status()
+    data = r.json()
+
+    if not data:
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+
+    df = pd.DataFrame(
+        data,
+        columns=[
+            "open_time", "open", "high", "low", "close", "volume",
+            "close_time", "quote_asset_volume", "number_of_trades",
+            "taker_buy_base_asset_volume", "taker_buy_quote_asset_volume", "ignore"
+        ],
+    )
+    df["timestamp"] = df["open_time"].apply(_iso_from_ms)
+    df = df.rename(columns={"Open": "open"})
+    df = df[["timestamp", "open", "high", "low", "close", "volume"]]
+    return _ensure_ohlcv(df)
+
+# ----- Finnhub: XAUUSD (Gold) candles -----
+def fetch_finnhub_xauusd(resolution: str = "1", lookback_minutes: int = 240) -> pd.DataFrame:
+    """
+    Fetch XAUUSD 1-minute candles from Finnhub.
+    Uses symbol OANDA:XAU_USD on forex endpoint.
+    Requires env FINNHUB_API_KEY.
+    """
+    token = os.getenv("FINNHUB_API_KEY")
+    if not token:
+        raise RuntimeError("FINNHUB_API_KEY not set (export your API key first).")
+
+    to_ts = _now_ts()
+    frm_ts = to_ts - (lookback_minutes * 60)
+
+    url = f"{FINNHUB_BASE}/forex/candle"
+    params = {
+        "symbol": "OANDA:XAU_USD",
+        "resolution": resolution,  # "1" = 1-minute
+        "from": frm_ts,
+        "to": to_ts,
+        "token": token,
+    }
+    r = requests.get(url, params=params, timeout=20)
+    r.raise_for_status()
+    data = r.json()
+
+    # Finnhub returns { s: "ok"|"no_data", t:[], c:[], h:[], l:[], o:[], v:[] }
+    if not data or data.get("s") != "ok":
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+
+    # Build DataFrame
+    df = pd.DataFrame({
+        "timestamp": [_iso_from_s(ts) for ts in data.get("t", [])],
+        "open": data.get("o", []),
+        "high": data.get("h", []),
+        "low": data.get("l", []),
+        "close": data.get("c", []),
+        "volume": data.get("v", []),
+    })
+    return _ensure_ohlcv(df)
+
+# ----- Public API -----
+def get_live_data(limit: int = 120) -> pd.DataFrame:
+    """
+    Returns the last ~limit candles as a DataFrame with columns:
+    ['timestamp','open','high','low','close','volume']
+
+    Default: GOLD_1m via Finnhub.
+    Override symbol via env: SYMBOL=BTCUSDT / ETHUSDT / BNBUSDT
+    """
+    symbol = os.getenv("SYMBOL", "GOLD_1m").upper()
+
+    if symbol in {"BTCUSDT", "ETHUSDT", "BNBUSDT"}:
+        df = fetch_binance_candles(symbol=symbol, interval="1m", limit=limit)
+        # Keep the latest ~30 rows for model input (tunable)
+        return df.tail(30).reset_index(drop=True)
+
+    # GOLD_1m → Finnhub XAUUSD
+    df = fetch_finnhub_xauusd(resolution="1", lookback_minutes=max(60, math.ceil(limit)))
+    return df.tail(30).reset_index(drop=True)
+
+# Quick manual test
+if __name__ == "__main__":
+    try:
+        out = get_live_data()
+        print(out.tail())
+    except Exception as e:
+        print(f"Error: {e}")
+

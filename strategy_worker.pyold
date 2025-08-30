@@ -1,0 +1,152 @@
+# strategy_worker.py
+import os
+import time
+import sqlite3
+from datetime import datetime
+import pandas as pd
+
+from fetch_live_data import fetch_live_data
+from ai_engine.biscuit_detector import BiscuitDetector
+from ai_engine.ai_filters import AIFilters
+
+try:
+    from telegram.telegram_alert import send_telegram_message
+except Exception:
+    def send_telegram_message(msg: str): print("Telegram not configured:", msg)
+
+CANDLES_FILE = os.getenv("CANDLES_FILE", "latest_candles.csv")
+SIGNALS_FILE = os.getenv("SIGNALS_FILE", "signals.csv")
+POLL_SECONDS = int(os.getenv("POLL_SECONDS", "10"))
+DB_PATH = "biscuit_ai.db"
+
+if not os.path.exists(SIGNALS_FILE):
+    pd.DataFrame(columns=["timestamp","symbol","signal","price","confidence","trend"]).to_csv(SIGNALS_FILE, index=False)
+
+detector = BiscuitDetector()
+filters = AIFilters()
+
+def db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def ensure_tables():
+    conn = db()
+    cur = conn.cursor()
+    cur.execute("""CREATE TABLE IF NOT EXISTS settings (
+        id INTEGER PRIMARY KEY CHECK(id=1),
+        symbol TEXT DEFAULT 'BTCUSDT',
+        interval TEXT DEFAULT '1m',
+        running INTEGER DEFAULT 1,
+        alerts INTEGER DEFAULT 1,
+        autotrade INTEGER DEFAULT 0
+    );""")
+    cur.execute("INSERT OR IGNORE INTO settings (id) VALUES (1);")
+    cur.execute("""CREATE TABLE IF NOT EXISTS signals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        timestamp TEXT, symbol TEXT, signal TEXT, price REAL, confidence TEXT, trend TEXT
+    );""")
+    conn.commit(); conn.close()
+
+def get_settings():
+    conn = db()
+    row = conn.execute("SELECT symbol, interval, running, alerts, autotrade FROM settings WHERE id=1").fetchone()
+    conn.close()
+    # fallbacks if DB empty
+    if not row:
+        return {"symbol":"BTCUSDT","interval":"1m","running":1,"alerts":1,"autotrade":0}
+    return {k: row[k] for k in row.keys()}
+
+def write_latest_candles(df: pd.DataFrame):
+    try:
+        out = df.copy()
+        if 'timestamp' in out.columns:
+            out['timestamp'] = pd.to_datetime(out['timestamp']).astype(str)
+        out.to_csv(CANDLES_FILE, index=False)
+    except Exception as e:
+        print("Error saving candles:", e)
+
+def append_signal(ts, symbol, signal, price, confidence, trend):
+    # CSV
+    pd.DataFrame([{
+        "timestamp": ts, "symbol": symbol, "signal": signal,
+        "price": price, "confidence": confidence, "trend": trend
+    }]).to_csv(SIGNALS_FILE, mode="a", header=False, index=False)
+    # DB
+    conn = db()
+    conn.execute("INSERT INTO signals (timestamp, symbol, signal, price, confidence, trend) VALUES (?,?,?,?,?,?)",
+                 (ts, symbol, signal, float(price), confidence, trend))
+    conn.commit()
+    conn.close()
+
+def run_loop():
+    ensure_tables()
+    print("🚀 Strategy Worker started.")
+    last_key = None
+    while True:
+        try:
+            s = get_settings()
+            if not s["running"]:
+                print(datetime.utcnow().isoformat(), "- ⏸️ paused (running=0).")
+                time.sleep(POLL_SECONDS)
+                continue
+
+            symbol = s["symbol"]
+            interval = s["interval"]
+            alerts_on = bool(s["alerts"])
+
+            df = fetch_live_data(symbol, interval=interval, limit=200)
+            if df is None or df.empty:
+                print(datetime.utcnow().isoformat(), "- ⚠️ no data.")
+                time.sleep(POLL_SECONDS); continue
+
+            write_latest_candles(df)
+
+            sig = detector.detect(df)  # "BUY"/"SELL"/"NONE"
+            if sig == "NONE":
+                print(datetime.utcnow().isoformat(), "- ℹ️ no biscuit.")
+                time.sleep(POLL_SECONDS); continue
+
+            trend = filters.trend_filter(df)
+            vol_ok = filters.volatility_filter(df)
+            sess_ok = filters.session_filter(df, symbol)
+
+            price = float(df['close'].iloc[-1])
+            ts_raw = pd.to_datetime(df['timestamp'].iloc[-1], errors='coerce')
+            ts_iso = (ts_raw if not pd.isna(ts_raw) else pd.Timestamp.utcnow()).isoformat()
+
+            if not (vol_ok and sess_ok):
+                confidence = "rejected"
+            else:
+                if (sig == "BUY" and trend == "bullish") or (sig == "SELL" and trend == "bearish"):
+                    confidence = "high"
+                elif trend == "sideways":
+                    confidence = "medium"
+                else:
+                    confidence = "medium"
+
+            key = f"{ts_iso[:16]}-{symbol}-{sig}"
+            if key == last_key and confidence != "rejected":
+                time.sleep(POLL_SECONDS); continue
+
+            append_signal(ts_iso, symbol, sig, price, confidence, trend)
+            log_line = f"{ts_iso} | {symbol} | {sig} | {price} | {confidence} | {trend}"
+            print(log_line)
+
+            if alerts_on and confidence != "rejected":
+                try:
+                    send_telegram_message("Biscuit AI Signal:\n" + log_line)
+                except Exception as e:
+                    print("Telegram error:", e)
+
+            if confidence != "rejected":
+                last_key = key
+
+            time.sleep(POLL_SECONDS)
+        except Exception as e:
+            print(datetime.utcnow().isoformat(), "- ❌ loop error:", e)
+            time.sleep(POLL_SECONDS)
+
+if __name__ == "__main__":
+    run_loop()
+

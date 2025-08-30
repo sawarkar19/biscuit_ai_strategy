@@ -1,0 +1,13 @@
+nohup: ignoring input
+[2025-08-26 14:10:45 +0000] [1357682] [INFO] Starting gunicorn 23.0.0
+[2025-08-26 14:10:45 +0000] [1357682] [INFO] Listening at: http://0.0.0.0:5000 (1357682)
+[2025-08-26 14:10:45 +0000] [1357682] [INFO] Using worker: sync
+[2025-08-26 14:10:45 +0000] [1357684] [INFO] Booting worker with pid: 1357684
+[2025-08-26 14:10:45 +0000] [1357685] [INFO] Booting worker with pid: 1357685
+[2025-08-26 14:10:45 +0000] [1357686] [INFO] Booting worker with pid: 1357686
+[2025-08-26 14:27:15 +0000] [1357684] [INFO] Parent changed, shutting down: <Worker 1357684>
+[2025-08-26 14:27:15 +0000] [1357684] [INFO] Worker exiting (pid: 1357684)
+[2025-08-26 14:27:18 +0000] [1357686] [INFO] Parent changed, shutting down: <Worker 1357686>
+[2025-08-26 14:27:18 +0000] [1357686] [INFO] Worker exiting (pid: 1357686)
+[2025-08-26 14:27:21 +0000] [1357685] [INFO] Parent changed, shutting down: <Worker 1357685>
+[2025-08-26 14:27:21 +0000] [1357685] [INFO] Worker exiting (pid: 1357685)

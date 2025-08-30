@@ -1,0 +1,220 @@
+[2025-08-11 10:19:23] [INFO] Starting Biscuit AI Runner...
+[2025-08-11 10:19:23] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:19:33] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:19:43] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:19:53] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:03] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:13] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:23] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:33] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:43] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:20:53] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:21:03] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:21:13] [INFO] [ERROR] The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
+[2025-08-11 10:31:31] [INFO] Starting Biscuit AI Runner...
+[2025-08-11 10:31:31] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:31:41] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:31:51] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:01] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:11] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:21] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:32:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:33:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:34:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:35:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:36:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:37:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:38:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:39:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:40:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:41:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:42:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:43:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:44:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:45:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:46:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:47:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:02] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:12] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:22] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:32] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:42] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:48:52] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:49:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:50:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:51:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:52:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:53:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:03] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:13] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:23] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:33] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:43] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 10:54:53] [INFO] [ERROR] Found array with dim 3. StandardScaler expected <= 2.
+[2025-08-11 13:37:43] [INFO] Starting Biscuit AI Runner...
+[2025-08-11 13:37:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:37:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:38:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:39:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:40:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:41:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:42:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:43:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:44:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:45:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:46:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:13] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:23] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:33] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:43] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:47:53] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:48:03] [INFO] [ERROR] [AI] Model or scaler not loaded.
+[2025-08-11 13:48:13] [INFO] [ERROR] [AI] Model or scaler not loaded.

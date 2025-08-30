@@ -1,0 +1,52 @@
+# dashboard.py
+from flask import Flask, render_template_string
+from threading import Thread
+import strategy_worker
+
+app = Flask(__name__)
+
+# HTML Template
+html = """
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biscuit AI Dashboard</title>
+    <meta http-equiv="refresh" content="5"> <!-- Auto-refresh every 5 sec -->
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; }
+        .card { display: inline-block; margin-top: 100px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 0 15px rgba(0,0,0,0.2); }
+        h1 { color: #333; }
+        .signal { font-size: 40px; font-weight: bold; }
+        .buy { color: green; }
+        .sell { color: red; }
+        .none { color: gray; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Biscuit AI Live Signal</h1>
+        <p>Last Update: {{ time }}</p>
+        <p class="signal {{ signal|lower }}">{{ signal }}</p>
+    </div>
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(html, 
+        time=strategy_worker.last_signal["time"], 
+        signal=strategy_worker.last_signal["signal"])
+
+def start_dashboard():
+    app.run(host="0.0.0.0", port=5000, debug=False)
+
+if __name__ == "__main__":
+    # Start strategy in background
+    t = Thread(target=strategy_worker.run_strategy)
+    t.daemon = True
+    t.start()
+
+    # Start dashboard
+    start_dashboard()
+

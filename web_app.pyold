@@ -1,0 +1,138 @@
+# web_app.py
+import os
+import pandas as pd
+from flask import Flask, jsonify, render_template_string
+
+CANDLES_FILE = os.getenv("CANDLES_FILE", "latest_candles.csv")
+SIGNALS_FILE = os.getenv("SIGNALS_FILE", "signals.csv")
+PORT = int(os.getenv("PORT", "5000"))
+
+app = Flask(__name__)
+
+HTML = """
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Biscuit AI Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body{font-family: Arial, sans-serif; margin:20px; background:#f6f8fa;}
+    .grid{display:grid; grid-template-columns: 3fr 2fr; gap:20px;}
+    .card{padding:16px; border:1px solid #ddd; border-radius:10px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.05);}
+    h2{margin:6px 0 16px;}
+    table{width:100%; border-collapse:collapse; font-size:13px;}
+    th,td{padding:6px 8px; border-bottom:1px solid #eee;}
+    .pill{display:inline-block; padding:2px 8px; border-radius:999px; font-weight:bold;}
+    .BUY{background:#e6ffed; color:#096c39;}
+    .SELL{background:#ffe6e6; color:#a30606;}
+    .NONE{background:#f0f0f0; color:#555;}
+    .meta{color:#666; font-size:12px;}
+  </style>
+</head>
+<body>
+  <h2>Biscuit AI — Live Dashboard</h2>
+  <div class="grid">
+    <div class="card">
+      <canvas id="priceChart"></canvas>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="card">
+      <h3>Latest Signals</h3>
+      <table id="sigTable">
+        <thead><tr><th>Time (UTC)</th><th>Sym</th><th>Signal</th><th>Price</th><th>Conf</th><th>Trend</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+let chart;
+
+async function api(path){
+  const r = await fetch(path);
+  return r.json();
+}
+function fmt(n){ return (+n).toFixed(2); }
+
+function buildChart(candles){
+  const labels = candles.map(r => r.timestamp);
+  const closes = candles.map(r => +r.close);
+  const ctx = document.getElementById('priceChart').getContext('2d');
+  if(chart) chart.destroy();
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{ label: 'Close', data: closes, borderWidth: 1, pointRadius: 0 }]
+    },
+    options: { responsive:true, plugins:{ legend:{display:false} }, scales:{ x:{ display:false } } }
+  });
+  const meta = document.getElementById('meta');
+  if(candles.length){
+    const last = candles[candles.length-1];
+    meta.innerText = `Last candle — time: ${last.timestamp}, close: ${fmt(last.close)} (auto-refresh 5s)`;
+  } else {
+    meta.innerText = 'No candles yet.';
+  }
+}
+
+function renderSignals(signals){
+  const tbody = document.querySelector('#sigTable tbody');
+  tbody.innerHTML = '';
+  signals.slice(0, 20).forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${s.timestamp}</td>
+      <td>${s.symbol}</td>
+      <td><span class="pill ${s.signal}">${s.signal}</span></td>
+      <td>${fmt(s.price)}</td>
+      <td>${s.confidence}</td>
+      <td>${s.trend}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function refresh(){
+  try{
+    const [candles, signals] = await Promise.all([api('/api/candles'), api('/api/signals')]);
+    buildChart(candles);
+    renderSignals(signals);
+  }catch(e){ console.error(e); }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
+"""
+
+@app.route("/")
+def index():
+    return render_template_string(HTML)
+
+@app.route("/api/candles")
+def candles():
+    if not os.path.exists(CANDLES_FILE): return jsonify([])
+    try:
+        df = pd.read_csv(CANDLES_FILE)
+        return jsonify(df.tail(300).to_dict(orient='records'))
+    except Exception:
+        return jsonify([])
+
+@app.route("/api/signals")
+def signals():
+    if not os.path.exists(SIGNALS_FILE): return jsonify([])
+    try:
+        df = pd.read_csv(SIGNALS_FILE)
+        df = df.sort_values(by="timestamp", ascending=False)
+        return jsonify(df.to_dict(orient='records'))
+    except Exception:
+        return jsonify([])
+
+#if __name__ == "__main__":
+    # Make port configurable via PORT env
+#    app.run(host="0.0.0.0", port=5000)
+

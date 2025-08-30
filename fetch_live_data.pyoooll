@@ -1,0 +1,61 @@
+import requests
+import pandas as pd
+import os
+
+# Finnhub API setup (make sure API key export kiya ho: export FINNHUB_API_KEY=your_key)
+API_KEY = os.getenv("")
+BASE_URL = "https://finnhub.io/api/v1"
+
+def fetch_live_data(symbol="BTCUSDT", interval="1", limit=100):
+    """
+    Fetch live candle data from Finnhub (default: 1-min interval, last 100 candles)
+    Symbol example:
+        - BTCUSDT → BINANCE:BTCUSDT
+        - XAUUSD  → OANDA:XAUUSD
+    """
+    if not API_KEY:
+        print("⚠️ FINNHUB_API_KEY not set. Use: export FINNHUB_API_KEY=your_key")
+        return None
+
+    # Build request URL
+    url = f"{BASE_URL}/crypto/candle"
+    params = {
+        "symbol": f"BINANCE:{symbol}",
+        "resolution": interval,  # 1 = 1min, 3 = 3min, 60 = 1hr
+        "count": limit,
+        "token": API_KEY
+    }
+
+    try:
+        response = requests.get(url, params=params, timeout=10)
+        response.raise_for_status()
+    except Exception as e:
+        print(f"⚠️ Error fetching data: {e}")
+        return None
+
+    data = response.json()
+    if data.get("s") != "ok":
+        print("⚠️ Invalid response from Finnhub:", data)
+        return None
+
+    # Convert to DataFrame
+    df = pd.DataFrame({
+        "timestamp": pd.to_datetime(data["t"], unit="s"),
+        "open": data["o"],
+        "high": data["h"],
+        "low": data["l"],
+        "close": data["c"],
+        "volume": data["v"],
+    })
+    df.set_index("timestamp", inplace=True)
+
+    return df
+
+
+# Run standalone test
+if __name__ == "__main__":
+    # BTC test
+    df = fetch_live_data("BTCUSDT", interval="1", limit=50)
+    if df is not None:
+        print(df.tail())
+

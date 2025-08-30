@@ -1,7 +1,8 @@
 import requests
 import pandas as pd
+from datetime import datetime
 
-def fetch_binance_candles(symbol: str, interval: str = "1m", limit: int = 100) -> pd.DataFrame:
+def fetch_binance_candles(symbol="BTCUSDT", interval="1m", limit=10):
     url = f"https://api.binance.com/api/v3/klines"
     params = {
         "symbol": symbol,
@@ -10,23 +11,26 @@ def fetch_binance_candles(symbol: str, interval: str = "1m", limit: int = 100) -
     }
 
     try:
-        response = requests.get(url, params=params)
+        response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
-        data = response.json()
+        raw_data = response.json()
 
-        if not data:
-            return pd.DataFrame()
+        # Parse and format data
+        data = []
+        for entry in raw_data:
+            data.append({
+                "timestamp": datetime.fromtimestamp(entry[0] / 1000),
+                "open": float(entry[1]),
+                "high": float(entry[2]),
+                "low": float(entry[3]),
+                "close": float(entry[4]),
+                "volume": float(entry[5])
+            })
 
-        df = pd.DataFrame(data, columns=[
-            "timestamp", "open", "high", "low", "close", "volume",
-            "close_time", "quote_asset_volume", "number_of_trades",
-            "taker_buy_base_asset_volume", "taker_buy_quote_asset_volume", "ignore"
-        ])
-
-        df = df[["open", "high", "low", "close", "volume"]].astype(float)
+        df = pd.DataFrame(data)
         return df
 
-    except Exception as e:
+    except requests.exceptions.RequestException as e:
         print(f"Error fetching {symbol} candles: {e}")
-        return pd.DataFrame()
+        return None
 
